@@ -179,14 +179,19 @@ function db.aggregationBucketEnergyAndPower(aStartTs, aEndTs)
 	local bEnd   = rowsBeforeEnd[1]
 	local aEnd   = rowsAfterEnd[1]
 
-	if not(bStart and aStart and bEnd and aEnd) then
-		-- Absolutely no interpolation possible
+	if not(bStart and aStart and bEnd) then
 		return nil
 	end
 
-	-- Interpolate start/end energy per field:
 	local energyStart = interpolateEnergy(bStart, aStart, aStartTs)
-	local energyEnd   = interpolateEnergy(bEnd,   aEnd,   aEndTs)
+	local energyEnd
+
+	if (aEnd) then
+		energyEnd = interpolateEnergy(bEnd, aEnd, aEndTs)
+	else
+		-- Latest available measurement; bucket is incomplete
+		energyEnd = bEnd
+	end
 
 	-- Compute deltas only where both start+end are valid
 	local function delta(vEnd, vStart)

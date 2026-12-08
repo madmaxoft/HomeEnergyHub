@@ -8,7 +8,18 @@
 <details class="maintenance">
 	<summary>Maintenance</summary>
 	<div class="maintenanceMenu">
-		<a href="/backgroundAggregation">Background aggregation</a><br />
+		<a href="/backgroundAggregation">Background aggregation</a>
+			<form action="/backgroundAggregation/setRange" method="POST" enctype="multipart/form-data">
+			<input type="hidden" name="startTS" value="1d" />
+			<input type="hidden" name="endTS" value="0h" />
+			<input type="submit" value="1 day back" />
+			</form>
+			<form action="/backgroundAggregation/setRange" method="POST" enctype="multipart/form-data">
+			<input type="hidden" name="startTS" value="3d" />
+			<input type="hidden" name="endTS" value="0h" />
+			<input type="submit" value="3 days back" />
+			</form>
+			<br />
 		<a href="/remoteImport">Remote import</a><br />
 		<a href="/config">Configuration</a><br />
 		<a href="/shutdown">Shutdown</a><br />
